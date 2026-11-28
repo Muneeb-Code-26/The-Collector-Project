@@ -1,9 +1,9 @@
-body{
-    height: 100vh;
-    width: 100vw;
+body {
+  height: 100vh;
+  width: 100vw;
 }
 
-* {    
+* {
   margin: 0;
   padding: 0;
 }
@@ -20,54 +20,98 @@ body{
   height: 250px;
 }
 
-
-.b{
-    background-color: black;
-    margin-top: 10px;
-    padding: 10px;
+.b {
+  background-color: black;
+  margin-top: 10px;
+  padding: 10px;
 }
-.b ul{
-    display: flex;
-    justify-content: space-around;
-    list-style: none;
-}
-
-.b ul li a{
-    color: white;
-    text-decoration: none;
-    font-size: 30px;
+.b ul {
+  display: flex;
+  justify-content: space-around;
+  list-style: none;
 }
 
-.c{
-    padding: 15px;
-    margin-top: 20px;
-    font-size: 20px;
-    background-color: bisque;
+.b ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 30px;
 }
 
-.c ul{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    list-style: circle;
+.c {
+  padding: 15px;
+  margin-top: 20px;
+  font-size: 20px;
+  background-color: bisque;
+}
+
+.c ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  list-style: circle;
 }
 
 .c a {
-    font-size: 25px;   
+  font-size: 25px;
 }
 
-.d{
-    background-color: black;
-    display: flex;
-    justify-content: center;
-    /* align-items: end;  */
-    padding: 12px;
-   position: fixed;
-    bottom: 0; 
-    right: 0;
-    left: 0;
+.d {
+  background-color: black;
+  display: flex;
+  justify-content: center;
+  /* align-items: end;  */
+  padding: 12px;
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
 }
 
-h3{
-    color: white;
+h3 {
+  color: white;
 }
+
+.e {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
+
+h4 {
+  font-size: 40px;
+  text-decoration: underline double red;
+  font-family: "Michroma", sans-serif;
+  font-weight: bolder;
+  font-style: normal;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 25px;
+  padding-left: 1.5rem;
+  margin-left: 1.5rem;
+}
+
+.x {
+  display: grid;
+  grid-template-columns: repeat(2, 500px);
+  grid-gap: 30px 100px;
+  justify-content: center;
+  padding: 15px;
+  margin-top: 20px;
+  background-color: bisque;
+  text-align: center;
+ 
+}
+
+.x img{
+  width: 30vw;
+  height: 30vw;
+  border-radius: 15px;
+}
+
+.v{
+  grid-column: 1/-1;
+}
+
