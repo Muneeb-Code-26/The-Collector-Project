@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Collector Project</title>
+</head>
+
+<body>
+    <div class="parent1">
+        <input type="text" class="az1">
+        <input type="date" class="az2">
+        <button onclick="
+    todolist();
+    ">Add</button>
+        <div class="az3"></div> <!--PLACE FOR COUNTER UC -->
+    </div>
+    <div class="parent2">
+        <div class="az4"></div> <!--PLACE FOR TODOS-->
+        
+    </div>
+
+    <script>
+        const arr = [];
+        function todolist() {
+            const selectTheInput = document.querySelector('.az1');
+            const selectTheDate = document.querySelector('.az2');
+            const fetchTheInput = selectTheInput.value;
+            const fetchTheDate = selectTheDate.value;
+            // console.log(fetchTheDate , fetchTheInput); WORKING D1
+                arr.push({task: fetchTheInput, date: fetchTheDate});
+            // console.log(arr); WORKING D2 
+            selectTheInput.value = '';
+            selectTheDate.value = '';
+            let storeForPara = '';
+            for(let i = 0; i < arr.length; i++){
+                let checkingTheValues = arr[i];
+             if (checkingTheValues.task === ''){
+                checkingTheValues.task = 'Not Included'
+             }
+                if(checkingTheValues.date === ''){
+                    checkingTheValues.date = 'Not Included';
+                }
+                const theHtmlPara = `<p>Task: ${checkingTheValues.task} Date: ${checkingTheValues.date}</p>`
+            //console.log(theHtmlPara); Initial Attempt: NOT WORKING Final A: WORKING Reason: Placed checkingthevalues var instead of the arr which results in undefined.
+                           storeForPara += theHtmlPara;
+                
+        }
+        document.querySelector('.az4').innerHTML = storeForPara;
+        }
+    </script>
+</body>
+
+</html>
