@@ -171,8 +171,9 @@ button{
 }
 
 .parent2{
+  font-size: 25px;
   border: 2px solid black;
-  padding: 10px;
+  padding: 10px 15px 10px 10px;
   margin: 2rem;
   border-radius: 10px;
   background-color: black;
@@ -182,10 +183,26 @@ button{
   grid-template-columns: auto auto auto ;
   width: 70vw; /* a */
 }
-
 .az6 p{
   background-color: black;
   color: white;
   padding: 10px;
 }
 
+.c1{
+  background-color:cornsilk;
+  margin-top: 10px;
+  height: 50vh;
+}
+
+.c1 ul{
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 30px;
+}
+.c1 ul li {
+  padding: 10px;
+}
+
+.c1 ul li a {
+  color: black;
+}
