@@ -5,22 +5,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Collector Project</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <div class="parent1">
-        <input type="text" class="az1">
-        <input type="date" class="az2">
-        <button onclick="
+    <nav>
+        <div class="b">
+            <ul>
+                <li><a href="index.html" target="_blank">Home</a></li>
+                <li><a href="project.html" target="_blank">Project</a></li>
+                <li><a href="" target="_blank">Contact</a></li>
+                <li><a href="" target="_blank">More Info</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main>
+        <h1>Todo List For Storing Your Tasks!</h1>
+        <div class="parenta">
+            <div class="parent1">
+                <input type="text" class="az1" placeholder="Enter your todo">
+                <input type="date" class="az2">
+                <button onclick="
     todolist();
     ">Add</button>
-        <div class="az3"></div> <!--PLACE FOR COUNTER UC -->
-    </div>
-    <div class="parent2">
-        <div class="az4"></div> <!--PLACE FOR TODOS-->
-        
-    </div>
-
+            </div>
+            <div class="az6"></div>
+            <div class="parent2">
+                <div class="az4">Your Todos will appear here</div> <!--PLACE FOR TODOS-->
+            </div>
+        </div>
+    </main>
     <script>
         const arr = [];
         function todolist() {
@@ -29,27 +43,38 @@
             const fetchTheInput = selectTheInput.value;
             const fetchTheDate = selectTheDate.value;
             // console.log(fetchTheDate , fetchTheInput); WORKING D1
-                arr.push({task: fetchTheInput, date: fetchTheDate});
+            arr.push({
+                task: fetchTheInput === '' ? 'Not Included' : fetchTheInput,
+                date: fetchTheDate === '' ? 'Not Included' : fetchTheDate
+            });
             // console.log(arr); WORKING D2 
             selectTheInput.value = '';
             selectTheDate.value = '';
-            let storeForPara = '';
-            for(let i = 0; i < arr.length; i++){
+            let storeForTodo = '';
+            for (let i = 0; i < arr.length; i++) {
                 let checkingTheValues = arr[i];
-             if (checkingTheValues.task === ''){
-                checkingTheValues.task = 'Not Included'
-             }
-                if(checkingTheValues.date === ''){
-                    checkingTheValues.date = 'Not Included';
-                }
-                const theHtmlPara = `<p>Task: ${checkingTheValues.task} Date: ${checkingTheValues.date}</p>`
-            //console.log(theHtmlPara); Initial Attempt: NOT WORKING Final A: WORKING Reason: Placed checkingthevalues var instead of the arr which results in undefined.
-                           storeForPara += theHtmlPara;
-                
+
+                const theHtml = `
+              <p>Task: ${checkingTheValues.task}</p>  <p> Date: ${checkingTheValues.date}</p> <button onclick="
+                    deleteTodo(${i}, 1);
+                    todolsit();
+                ">Delete</button>
+                `;
+                //console.log(theHtmlPara); Initial Attempt: NOT WORKING Final A: WORKING Reason: Placed checkingthevalues var instead of the arr which results in undefined.
+                storeForTodo += theHtml;
+            }
+            // making a for loop to make a counter. REMOVED 4/12/26 replaced by arr.length
+
+            document.querySelector('.az6').innerHTML = `<p>Todo Count: ${arr.length}</p>`;
+            document.querySelector('.parent2').innerHTML = storeForTodo;
+            // console.log(JSON.stringify(arr))  
         }
-        document.querySelector('.az4').innerHTML = storeForPara;
+
+        function deleteTodo(index) {
+            arr.splice(index, 1);
+            todolist();
         }
+
     </script>
 </body>
-
 </html>
