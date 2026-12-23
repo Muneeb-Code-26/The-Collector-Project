@@ -12,10 +12,10 @@
     <nav>
         <div class="b">
             <ul>
-                <li><a href="index.html" target="_blank">Home</a></li>
-                <li><a href="project.html" target="_blank">Project</a></li>
-                <li><a href="contact.html" target="_blank">Contact</a></li>
-                <li><a href="more-info.html" target="_blank">More Info</a></li>
+                <li><a href="index.html" >Home</a></li>
+                <li><a href="project.html" >Project</a></li>
+                <li><a href="contact.html" >Contact</a></li>
+                <li><a href="more-info.html" >More Info</a></li>
             </ul>
         </div>
     </nav>
@@ -31,12 +31,12 @@
             </div>
             <div class="az6"></div>
             <div class="parent2">
-                <div class="az4">Your Todos will appear here</div> <!--PLACE FOR TODOS-->
+                <p>Your Todos will appear here</p> <!--PLACE FOR TODOS-->
             </div>
         </div>
     </main>
     <script>
-        const arr = [];
+         const arr = [];
         function todolist() {
             const selectTheInput = document.querySelector('.az1');
             const selectTheDate = document.querySelector('.az2');
@@ -55,13 +55,13 @@
                 let checkingTheValues = arr[i];
 
                 const theHtml = `
-              <p>Task: ${checkingTheValues.task}</p>  <p> Date: ${checkingTheValues.date}</p> <button onclick="
-                    deleteTodo(${i}, 1);
-                    todolsit();
-                ">Delete</button>
+              <section><p>Task: ${checkingTheValues.task}</p></section>
+              <section><p>Date: ${checkingTheValues.date}</p></section>
+              <button onclick="deleteTodo(${i})">Delete</button>
                 `;
                 //console.log(theHtmlPara); Initial Attempt: NOT WORKING Final A: WORKING Reason: Placed checkingthevalues var instead of the arr which results in undefined.
                 storeForTodo += theHtml;
+                console.log(storeForTodo);
             }
             // making a for loop to make a counter. REMOVED 4/12/26 replaced by arr.length
 
@@ -71,10 +71,11 @@
         }
 
         function deleteTodo(index) {
-            arr.splice(index, 1);
+            arr.splice(index, 2);
             todolist();
         }
 
     </script>
 </body>
+
 </html>
